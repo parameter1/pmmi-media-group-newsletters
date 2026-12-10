@@ -9,7 +9,8 @@
     "account": "pmmi-media-group",
     "tenant": "mundo",
     "stack": "tauron",
-    "deploy": true
+    "deploy": true,
+    "graphqlApi": "mindful/websites"
   },
   "scripts": {
     "build": "yarn compile",
