@@ -2,6 +2,8 @@ import { get, getAsArray } from "@mindful-web/object-path";
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import queryFragment from "@pmmi-media-group/package-common/graphql/fragments/content-list";
 import { getContentUrl } from "@pmmi-media-group/package-common/utils/content-url";
+import parseEmbeddedMedia from "@mindful-web/marko-newsletters/utils/parse-embedded-media";
+import embedStyles from "@pmmi-media-group/package-common/utils/embed-styles";
 
 $ const { i18n } = out.global;
 $ const { newsletter, date } = input;
@@ -106,7 +108,7 @@ $ const queryParams = {
                                 </tr>
                                 <tr>
                                   <td style="padding: 0 0 16px 0; color: #444444; font-family: Helvetica, Arial, sans-serif; font-size: 16px; font-weight: normal; line-height: 24px;" align="left" class="body-text">
-                                    $!{content.body}
+                                    $!{parseEmbeddedMedia(content.body, Object.assign({}, embedStyles, { maxWidth: 456 }))}
                                   </td>
                                 </tr>
                                 <tr>
