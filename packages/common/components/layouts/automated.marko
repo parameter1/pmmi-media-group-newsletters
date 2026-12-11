@@ -71,10 +71,14 @@ $ const getMostPopular = async () => {
   <!-- Track scheduled IDs so we don't pull them again as "popular" or "recent" -->
   $ const excludeContentIds = scheduledNodes.map(({ id }) => id);
   $ const offsetDisplayLimit = displayLimit - excludeContentIds.length;
-  $ const params = { ...queryParams, excludeContentIds };
+  <!-- Over-fetch (250, the website API's maximum) so the primary-site filter below can still fill the pool -->
+  $ const params = { ...queryParams, excludeContentIds, limit: 250 };
 
   <!-- Stage 2: pull a recent-content pool (used both for popular-ID lookup and as fallback) -->
-  <global-marko-web-query|{ nodes }| name="all-published-content" params=params>
+  <global-marko-web-query|{ nodes: fetchedNodes }| name="all-published-content" params=params>
+    <!-- Keep only this site's own content (legacy listed primary-site content only), then cut back to the pool size -->
+    $ const nodes = fetchedNodes.filter((node) => get(node, "primarySite.id") === realm).slice(0, queryParams.limit);
+
     <!-- Drop any nodes whose primary section is in the omit list (e.g., sponsored sections) -->
     $ const allowedNodes = omitContentWithPrimarySectionIds ? nodes.filter(
       ({ primarySection }) => !omitContentWithPrimarySectionIds.includes(primarySection.id)

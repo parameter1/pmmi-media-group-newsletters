@@ -27,6 +27,7 @@ fragment NewsletterContentListFragment on Content {
     tasAdvertiserId: customAttribute(input: { path: "tasAdvertiserId" })
   }
   primarySite {
+    id
     shortName
   }
   primarySection {
