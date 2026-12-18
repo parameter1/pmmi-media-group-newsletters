@@ -2,6 +2,7 @@ import { get } from "@mindful-web/object-path";
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import queryFragment from "@pmmi-media-group/package-common/graphql/fragments/content-list";
 import fetch from "node-fetch";
+import { getServiceApiUri } from "@mindful-web/utils";
 
 <!--
   Automated newsletter layout.
@@ -25,7 +26,6 @@ $ const realm = get(newsletterConfig, "realm");
 $ const displayLimit = defaultValue(input.displayLimit, 3);
 $ const includeContentTypes = defaultValue(input.includeContentTypes, ['Article', 'News']);
 $ const tenant = input.tenant || "pmmi";
-$ const { MOST_POPULAR_API_URI } = process.env;
 
 <!-- "Recent" = published within the last `days` days from the newsletter date -->
 $ const now = date ? new Date(date) : new Date();
@@ -48,7 +48,9 @@ $ const queryParams = {
   Note: this returns only IDs + stats — full article data has to come from GraphQL.
 -->
 $ const getMostPopular = async () => {
-  const uri = MOST_POPULAR_API_URI || 'https://apis.mindfulcms.com/most-popular';
+  // The internal URL when deployed, the public one in development (MOST_POPULAR_API_URI overrides
+  // it there): @mindful-web/utils' service APIs.
+  const uri = getServiceApiUri('most-popular');
   const url = `${uri}/retrieve?tenant=${tenant}&realm=${realm}&custom=newsletters`;
   const res = await fetch(url);
   const json = await res.json();
