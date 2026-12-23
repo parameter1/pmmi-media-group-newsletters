@@ -3,23 +3,6 @@ const EmailXConfiguration = require('@mindful-web/marko-newsletters-email-x/conf
 const config = new EmailXConfiguration('https://delivery.mindfulcms.com/pmmi/default/compat/email-banner');
 
 config
-
-  .setAdUnits('hcp-quick-hits', [
-    {
-      name: 'bottom-audience-banner',
-      id: '6245fa366e4c9e5aff3e7525',
-      width: 560,
-      height: 127,
-    },
-  ])
-  .setAdUnits('cpgnext', [
-    {
-      name: 'bottom-audience-banner',
-      id: '652044d0fb8ee312171d1854',
-      width: 560,
-      height: 127,
-    },
-  ])
   .setAdUnits('pw-daily', [
     {
       name: 'bottom-audience-banner',
