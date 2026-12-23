@@ -1,14 +1,6 @@
 module.exports = {
   uri: 'https://delivery.mindfulcms.com/pmmi/default/compat/native-email/email-placement',
   placements: {
-    'hcp-quick-hits': {
-      'top-audience-banner': '61c23cc5e30fac00015e4bfe',
-      'slot-1': '61c23cd3c69ddc00017e1875',
-      'slot-2': '61c23cdec69ddc00017e18c9',
-      'slot-3': '61c23ceac69ddc00017e1948',
-      'slot-4': '61c23cf5e30fac00015e4dfe',
-      'slot-5': '61c23cfee30fac00015e4e4f',
-    },
     'pw-daily': {
       subscription: '65523d0df2eda200016e6cc8',
       'promotion-1': '6554c7a8e9037c00017b94ec',
@@ -28,9 +20,6 @@ module.exports = {
       subscription: '65563f28e9037c00017d4662',
       'promotion-1': '65563f32f2eda2000172f18e',
       'promotion-2': '65e7740be9037c0001137384',
-    },
-    cpgnext: {
-      'top-banner': '65157090f4a4a50001c2027c',
     },
     'cmp-daily': {
       subscription: '65776e85f2eda200019152ec',
