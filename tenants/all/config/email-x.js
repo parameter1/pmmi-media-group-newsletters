@@ -6,7 +6,7 @@ config
   .setAdUnits('pw-daily', [
     {
       name: 'bottom-audience-banner',
-      id: '6554c8b2fb8ee379411d1a6a',
+      id: '6b22c461b6bee8136f99b9c7',
       width: 560,
       height: 127,
     },
@@ -46,7 +46,7 @@ config
   .setAdUnits('pw-new-issue', [
     {
       name: 'bottom-audience-banner',
-      id: '60929b92b1fcca34a91baadf',
+      id: '6b22c495ad835ba81556837d',
       width: 560,
       height: 127,
     },
